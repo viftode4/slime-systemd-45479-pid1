@@ -32,3 +32,5 @@ for i in $(seq 1 $N); do
   sudo pkill -9 -f 'build/systemd --system'; wait 2>/dev/null
 done
 echo finished
+echo "=== ns log trial 1 (tail)"; tail -25 "$OUT/ns-1.log" 2>/dev/null
+echo "=== gdb log trial 1 (tail)"; tail -12 "$OUT/gdb-1.log" 2>/dev/null
