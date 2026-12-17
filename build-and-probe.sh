@@ -10,7 +10,7 @@ pip3 install -q --break-system-packages meson >/dev/null
 meson --version; gdb --version | head -1
 mkdir -p /tmp/src && cd /tmp/src && git init -q && git fetch -q --depth=1 https://github.com/systemd/systemd $SHA && git checkout -q FETCH_HEAD
 git log -1 --format='source %H %s'
-meson setup build -Dauto_features=disabled -Dtests=false -Dman=false -Dhtml=false -Dtranslations=false \
-  -Dsysvinit-path= -Dsysvrcnd-path= -Dmode=developer >/tmp/meson.log 2>&1 || { tail -40 /tmp/meson.log; exit 1; }
+meson setup build -Dauto_features=disabled -Dtests=false -Dman=disabled -Dhtml=disabled -Dtranslations=false \
+  -Dmode=developer >/tmp/meson.log 2>&1 || { tail -40 /tmp/meson.log; exit 1; }
 ninja -C build systemd >/tmp/ninja.log 2>&1 || { tail -40 /tmp/ninja.log; exit 1; }
 ls -la build/systemd && build/systemd --version | head -1
